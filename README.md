@@ -1,12 +1,12 @@
 <div align="center">
 
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=130&section=header" width="100%" alt=""/>
+
 # 🚗 Rent-A-Ride
 
 ### ☁️ Cloud & DevOps Platform on AWS
 
-**From `git push` to production, fully automated.**
-
-**Docker · Jenkins · GitHub Actions · Kubernetes · Helm · ArgoCD · Terraform · AWS**
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=36BCF7&center=true&vCenter=true&width=760&lines=From+git+push+to+production%2C+fully+automated;Docker+%E2%80%A2+Jenkins+%E2%80%A2+GitHub+Actions+%E2%80%A2+Kubernetes;Helm+%E2%80%A2+ArgoCD+GitOps+%E2%80%A2+Terraform+%E2%80%A2+AWS;Private+VPC+%E2%80%A2+Bastion+%E2%80%A2+NAT+%E2%80%A2+Load+Balancer;Prometheus+%E2%80%A2+Grafana+%E2%80%A2+Monitoring)](https://git.io/typing-svg)
 
 ![Phase 1](https://img.shields.io/badge/Phase%201-Complete-brightgreen?style=for-the-badge)
 ![Phase 2](https://img.shields.io/badge/Phase%202-EKS%20%26%20Secrets-orange?style=for-the-badge)
@@ -284,6 +284,8 @@ Every stage has its own write-up in [`/docs`](./docs):
 ### Built by [Ahmed Khan](https://github.com/804ahmedkhan07-oss)
 
 ⭐ If this project helped you, consider giving it a star
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,100:0f2027&height=100&section=footer" width="100%" alt=""/>
 
 
 </div>
