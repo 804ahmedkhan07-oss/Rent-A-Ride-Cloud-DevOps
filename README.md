@@ -32,6 +32,10 @@
 
 </div>
 
+> [!NOTE]
+> 📖 **This README is only a summary.** The project contains much more than what is shown here: step-by-step builds, configurations, verification steps and the real errors I hit along the way.
+> To understand the full work, **read the docs in [`/docs`](./docs)** (start with the [Documentation](#-documentation) section below).
+
 ---
 
 ## 💡 Overview
