@@ -1,11 +1,15 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=220&section=header&text=Rent-A-Ride&fontSize=64&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Cloud%20%26%20DevOps%20Platform%20on%20AWS&descAlignY=58&descSize=22" width="100%"/>
+# 🚗 Rent-A-Ride
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=36BCF7&center=true&vCenter=true&width=760&lines=From+git+push+to+production%2C+fully+automated;Docker+%E2%80%A2+Jenkins+%E2%80%A2+GitHub+Actions+%E2%80%A2+Kubernetes;Helm+%E2%80%A2+ArgoCD+GitOps+%E2%80%A2+Terraform+%E2%80%A2+AWS;Private+VPC+%E2%80%A2+Bastion+%E2%80%A2+NAT+%E2%80%A2+Load+Balancer)](https://git.io/typing-svg)
+### ☁️ Cloud & DevOps Platform on AWS
+
+**From `git push` to production, fully automated.**
+
+**Docker · Jenkins · GitHub Actions · Kubernetes · Helm · ArgoCD · Terraform · AWS**
 
 ![Phase 1](https://img.shields.io/badge/Phase%201-Complete-brightgreen?style=for-the-badge)
-![Phase 2](https://img.shields.io/badge/Phase%202-EKS%20%26%20Observability-orange?style=for-the-badge)
+![Phase 2](https://img.shields.io/badge/Phase%202-EKS%20%26%20Secrets-orange?style=for-the-badge)
 [![Last Commit](https://img.shields.io/github/last-commit/804ahmedkhan07-oss/Rent-A-Ride-Cloud-DevOps/dev?style=for-the-badge&color=blue)](https://github.com/804ahmedkhan07-oss/Rent-A-Ride-Cloud-DevOps/commits/dev)
 ![Docs](https://img.shields.io/badge/docs-10%2B%20guides-informational?style=for-the-badge)
 
@@ -17,6 +21,8 @@
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white)
 ![Jenkins](https://img.shields.io/badge/Jenkins-D24939?style=flat-square&logo=jenkins&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
 ![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
@@ -69,13 +75,25 @@ flowchart TB
     EC2 -. outbound only .-> NAT
 ```
 
+### ☸️ Kubernetes layout
+
+```mermaid
+flowchart LR
+    B([🌐 Browser]) --> IN[NGINX Ingress<br/>rent-a-ride-ingress]
+    IN --> FS[Frontend Service] --> FP[Frontend Pods · NGINX]
+    IN --> BS[Backend Service] --> BP[Backend Pods · Node.js]
+    BP --> MS[MongoDB Service] --> MP[(MongoDB StatefulSet + PVC)]
+    CM[ConfigMap] -.-> BP
+    SE[Secret] -.-> BP
+    HPA[HPA · 1 to 5 pods · 50% CPU] -.-> BP
+    MET[Metrics Server] --> HPA
+    PR[Prometheus] --> GR[Grafana]
+    PR -. scrapes .-> BP
+```
+
 ### 🖼️ Diagrams
 
 <table>
-<tr>
-<td width="50%" align="center"><b>☸️ Kubernetes layout</b><br/><br/><img src="docs/assets/k8s-architecture.png" alt="Kubernetes architecture"/></td>
-<td width="50%" align="center"><b>🔁 Jenkins CI architecture</b><br/><br/><img src="docs/assets/ci-architecture.png" alt="Jenkins CI architecture"/></td>
-</tr>
 <tr>
 <td width="50%" align="center"><b>🐳 AWS + Docker + Nginx</b><br/><br/><img src="architecture%20aws%20%2B%20docker_nginx_reverse_proxy.png" alt="AWS Docker Nginx architecture"/></td>
 <td width="50%" align="center"><b>⚙️ GitHub Actions CI/CD</b><br/><br/><img src="githubactions-cicd-diagram.jpeg" alt="GitHub Actions CI/CD diagram"/></td>
@@ -97,6 +115,7 @@ flowchart TB
 | 🏗️ | **Infrastructure as Code** | Terraform for VPC, 2 Availability Zones, public/private subnets, IGW, NAT, route tables, security groups, Bastion and private EC2 |
 | 🔐 | **Network security** | App server has **no public IP**, SSH only through the Bastion, only the ALB can reach the app on port 80 |
 | ⚖️ | **Load balancing** | Internet-facing ALB with target-group health checks, verified end to end |
+| 📊 | **Monitoring** | Metrics and dashboards with Prometheus and Grafana |
 | 🔵🟢 | **Blue/Green** | Blue/green deployment strategy <!-- VERIFY: delete this row if blue/green is not in the repo --> |
 | 📝 | **Engineering notes** | Real problems and their fixes documented in [`FIXES.md`](./docs/FIXES.md) and [`ERROR_JOURNAL.md`](./ERROR_JOURNAL.md) |
 
@@ -219,7 +238,7 @@ cd client && npm install && npm run dev
 
 ```mermaid
 flowchart LR
-    P1["✅ Phase 1<br/>Docker · CI/CD · K8s · Helm<br/>ArgoCD · Terraform · ALB"] --> P2["🚧 Phase 2<br/>Managed AWS + Security"] --> P3["🔭 Phase 3<br/>Observability + Hardening"]
+    P1["✅ Phase 1<br/>Docker · CI/CD · K8s · Helm<br/>ArgoCD · Terraform · ALB · Monitoring"] --> P2["🚧 Phase 2<br/>Managed AWS + Security"] --> P3["🔭 Phase 3<br/>Logging + Hardening"]
 ```
 
 **✅ Phase 1: complete**
@@ -229,6 +248,7 @@ flowchart LR
 - [x] Helm chart and ArgoCD GitOps with Image Updater
 - [x] Terraform-managed AWS network, Bastion, private EC2
 - [x] Application Load Balancer with healthy targets
+- [x] Monitoring with Prometheus and Grafana
 
 **🚧 Phase 2: next**
 - [ ] Migrate from Kind to **Amazon EKS**
@@ -237,7 +257,6 @@ flowchart LR
 - [ ] HTTPS with ACM or cert-manager, DNS with Route 53
 
 **🔭 Phase 3: later**
-- [ ] Monitoring with Prometheus and Grafana
 - [ ] Centralized logging with the ELK stack
 - [ ] Image scanning (Trivy) and automated tests in CI
 - [ ] Public live demo
@@ -266,6 +285,5 @@ Every stage has its own write-up in [`/docs`](./docs):
 
 ⭐ If this project helped you, consider giving it a star
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2c5364,100:0f2027&height=100&section=footer" width="100%"/>
 
 </div>
