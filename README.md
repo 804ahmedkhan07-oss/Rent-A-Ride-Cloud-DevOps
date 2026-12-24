@@ -53,6 +53,8 @@ The app is containerized, built and shipped by CI/CD pipelines, packaged with He
 
 ## 🏗️ Architecture
 
+![Project Diagram](https://github.com/804ahmedkhan07-oss/Rent-A-Ride-Cloud-DevOps/blob/dev/AWS%20Multi-Tenant%20SaaS%20Architecture%20Diagram.png)
+
 ### ☁️ AWS: private Kubernetes behind a Load Balancer
 
 ```mermaid
